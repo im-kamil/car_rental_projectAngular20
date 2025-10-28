@@ -1,0 +1,146 @@
+<div class="container-fluid">
+    <div class="row g-4">
+
+      <!-- Booking List in Card View -->
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa fa-car"></i> Bookings List</span>
+            <button class="btn btn-light btn-sm"><i class="fa fa-refresh"></i> Refresh</button>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+
+              <!-- Booking Card 1 -->
+              <div class="col-md-6">
+                <div class="booking-card">
+                  <img src="https://via.placeholder.com/350x140" alt="Car Image">
+                  <div class="booking-info">
+                    <h5><i class="fa fa-user"></i> John Doe</h5>
+                    <small><i class="fa fa-map-marker"></i> New York</small><br>
+                    <small><i class="fa fa-car"></i> Car ID: 102</small><br>
+                    <small><i class="fa fa-calendar"></i> 2025-10-28</small><br>
+                    <small><i class="fa fa-dollar"></i> Total: $280 | Discount: $20</small>
+                    <div class="mt-2 d-flex justify-content-between">
+                      <button class="btn btn-sm btn-outline-primary"><i class="fa fa-pencil"></i></button>
+                      <button class="btn btn-sm btn-outline-danger"><i class="fa fa-trash"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Booking Card 2 -->
+              <div class="col-md-6">
+                <div class="booking-card">
+                  <img src="https://via.placeholder.com/350x140" alt="Car Image">
+                  <div class="booking-info">
+                    <h5><i class="fa fa-user"></i> Sarah Lee</h5>
+                    <small><i class="fa fa-map-marker"></i> Boston</small><br>
+                    <small><i class="fa fa-car"></i> Car ID: 108</small><br>
+                    <small><i class="fa fa-calendar"></i> 2025-10-25</small><br>
+                    <small><i class="fa fa-dollar"></i> Total: $150 | Discount: $10</small>
+                    <div class="mt-2 d-flex justify-content-between">
+                      <button class="btn btn-sm btn-outline-primary"><i class="fa fa-pencil"></i></button>
+                      <button class="btn btn-sm btn-outline-danger"><i class="fa fa-trash"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Booking Card 3 -->
+              <div class="col-md-6">
+                <div class="booking-card">
+                  <img src="https://via.placeholder.com/350x140" alt="Car Image">
+                  <div class="booking-info">
+                    <h5><i class="fa fa-user"></i> David Smith</h5>
+                    <small><i class="fa fa-map-marker"></i> Chicago</small><br>
+                    <small><i class="fa fa-car"></i> Car ID: 203</small><br>
+                    <small><i class="fa fa-calendar"></i> 2025-10-29</small><br>
+                    <small><i class="fa fa-dollar"></i> Total: $210 | Discount: $15</small>
+                    <div class="mt-2 d-flex justify-content-between">
+                      <button class="btn btn-sm btn-outline-primary"><i class="fa fa-pencil"></i></button>
+                      <button class="btn btn-sm btn-outline-danger"><i class="fa fa-trash"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-header">
+            <i class="fa fa-calendar"></i> Add / Update Booking
+          </div>
+          <div class="card-body">
+            <form [formGroup]="bookingForm">
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Customer Name</label>
+                  <input type="text" formControlName ="customerName" class="form-control" placeholder="Enter name">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">City</label>
+                  <input type="text" formControlName ="customerCity" class="form-control" placeholder="Enter city">
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Mobile No</label>
+                  <input type="text" formControlName ="mobileNo" class="form-control" placeholder="Enter mobile">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email</label>
+                  <input type="email" formControlName =" email" class="form-control" placeholder="Enter email">
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Booking ID</label>
+                  <input type="number" formControlName ="bookingId" class="form-control" placeholder="Enter ID">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Car ID</label>
+                  <select formControlName ="carId" class="form-select">
+                    @for (item of carList; track $index) {
+                      <option [value]="item.carId">{{item.regNo}}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Booking Date</label>
+                  <input type="date" formControlName ="bookingDate" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Discount ($)</label>
+                  <input type="number" formControlName ="discount" class="form-control" placeholder="Enter discount">
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-md-12">
+                  <label class="form-label">Total Bill Amount ($)</label>
+                  <input type="number" formControlName ="totalBillAmount"  class="form-control" placeholder="Enter total amount">
+                </div>
+              </div>
+
+              <div class="text-end">
+                <button type="button" (click)="onSave()" class="btn btn-custom btn-sm"><i class="fa fa-save"></i> Save</button>
+                <button type="reset" class="btn btn-secondary btn-sm"><i class="fa fa-times"></i> Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
